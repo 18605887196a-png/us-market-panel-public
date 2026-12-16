@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "snapshot_type": "privacy_safe_template",
+  "as_of": null,
+  "generated_at": null,
+  "timezone": "America/New_York",
+  "interval": "1d",
+  "price_basis": "adjusted_close",
+  "rsi_method": "Wilder RSI(14)",
+  "source": null,
+  "signals": [],
+  "notice": "通用空模板；不含个人标的、预算、交易规则、持仓、分红或收益数据。"
+}

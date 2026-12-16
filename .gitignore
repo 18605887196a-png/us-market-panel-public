@@ -1,0 +1,25 @@
+# User-specific account pages must stay local and out of Git.
+/private-pages/*.html
+!/private-pages/README.md
+
+# Local generator environment, fetched data/cache and generated artifacts.
+/.venv/
+/pipeline/data/
+/pipeline/output/
+/pipeline/logs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Credentials and local configuration.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Local tooling and operating-system artifacts.
+/.wrangler/
+.DS_Store
+Thumbs.db

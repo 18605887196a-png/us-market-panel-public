@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>美股专题面板</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111a2e;--ink:#e2e8f0;--muted:#92a4bd;--line:#263754;--accent:#38bdf8}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    header{flex:0 0 auto;background:rgba(11,18,32,.97);border-bottom:1px solid var(--line);padding:12px 24px 0;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:5}
+    .headrow{max-width:1480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:46px}
+    .brand{min-width:0}.eyebrow{font-size:9px;color:#7dd3fc;letter-spacing:1.6px;font-weight:800}.brand h1{font-size:18px;line-height:1.2;margin:3px 0 0;letter-spacing:-.25px}
+    .scope-note{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+    nav{max-width:1480px;margin:10px auto 0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    .tab{appearance:none;border:1px solid transparent;border-bottom:0;background:transparent;color:var(--muted);padding:9px 14px 10px;border-radius:9px 9px 0 0;font:600 12px/1.2 inherit;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .tab:hover{background:#111a2e;color:var(--ink)}
+    .tab[aria-selected="true"]{background:var(--panel);color:#eaf7ff;border-color:var(--line);box-shadow:0 -2px 0 var(--accent) inset}
+    main{flex:1 1 auto;min-height:0;background:var(--panel)}
+    iframe{display:block;width:100%;height:100%;border:0;background:var(--panel)}
+    @media(max-width:760px){header{padding:10px 13px 0}.headrow{align-items:flex-start;flex-direction:column;gap:8px}.scope-note{padding:5px 8px}.brand h1{font-size:16px}nav{margin-top:8px}.tab{padding:9px 10px;font-size:11px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="headrow">
+      <div class="brand"><div class="eyebrow">US EQUITY · MARKET BRIEFING</div><h1>美股专题面板</h1></div>
+      <div class="scope-note" role="note">账户页为通用占位，不含个人数据</div>
+    </div>
+    <nav aria-label="面板标签页" role="tablist">
+      <button class="tab" id="tab-analysis" type="button" role="tab" aria-selected="true" aria-controls="panel-frame" data-tab="analysis">每日市场分析</button>
+      <button class="tab" id="tab-domestic" type="button" role="tab" aria-selected="false" aria-controls="panel-frame" data-tab="domestic">国内配置（占位）</button>
+      <button class="tab" id="tab-overseas" type="button" role="tab" aria-selected="false" aria-controls="panel-frame" data-tab="overseas">海外配置（占位）</button>
+    </nav>
+  </header>
+  <main>
+    <iframe id="panel-frame" title="每日市场分析" src="market-analysis.html" loading="eager" referrerpolicy="no-referrer"></iframe>
+  </main>
+  <script>
+    (()=>{
+      const routes={analysis:{file:'market-analysis.html',title:'每日市场分析'},domestic:{file:'domestic-100w.html',title:'国内配置（占位）'},overseas:{file:'overseas-100w.html',title:'海外配置（占位）'}};
+      const frame=document.getElementById('panel-frame');
+      const tabs=[...document.querySelectorAll('.tab')];
+      function setTab(name,updateHash=true){
+        if(!routes[name])name='analysis';
+        tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+        const next=routes[name];
+        if(frame.getAttribute('src')!==next.file){frame.setAttribute('src',next.file);}
+        frame.title=next.title;document.title='美股专题面板 · '+next.title;
+        if(updateHash&&location.hash!=='#'+name)history.replaceState(null,'','#'+name);
+      }
+      tabs.forEach(t=>t.addEventListener('click',()=>setTab(t.dataset.tab)));
+      window.addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
+      const initial=location.hash.slice(1);setTab(routes[initial]?initial:'analysis',false);
+    })();
+  </script>
+</body>
+</html>
