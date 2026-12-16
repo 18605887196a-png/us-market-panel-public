@@ -56,7 +56,8 @@ def _download_akshare(filename):
     if not sym:
         return []
     try:
-        df = ak.stock_us_daily(symbol=sym)
+        fetch = getattr(ak, 'stock_us_hist_sina', None) or ak.stock_us_daily
+        df = fetch(symbol=sym)
         df['date'] = df['date'].astype(str).str[:10]
         out = []
         for _, row in df.iterrows():

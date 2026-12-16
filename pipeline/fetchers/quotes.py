@@ -46,7 +46,8 @@ def _fetch_daily_close(symbol, label, daily_symbol, cutoff):
     """拉取标的日线，只返回不晚于最近完整交易日上限的收盘价。"""
     try:
         import akshare as ak
-        df = ak.stock_us_daily(symbol=daily_symbol)
+        df = getattr(ak, 'stock_us_hist_sina', None) or ak.stock_us_daily
+        df = df(symbol=daily_symbol)
         if df is None or df.empty or 'date' not in df.columns or 'close' not in df.columns:
             utils.log(f'  ! {symbol} 日线为空，未将盘中报价作为替代')
             return None
